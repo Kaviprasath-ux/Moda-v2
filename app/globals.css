@@ -1,0 +1,326 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODAGLIMMORA DESIGN SYSTEM
+   Luxury Fashion Intelligence Platform
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─────────────────────────────────────────────────────────────────────────
+     PRIMARY PALETTE
+     Core neutrals that define the ModaGlimmora aesthetic
+     ───────────────────────────────────────────────────────────────────────── */
+  --color-ivory: #FAF9F6;
+  --color-parchment: #F5F3EE;
+  --color-sand: #E8E4DC;
+  --color-charcoal: #2C2C2C;
+  --color-noir: #1A1A1A;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     ACCENT PALETTE
+     Luxury metallic tones for emphasis and prestige
+     ───────────────────────────────────────────────────────────────────────── */
+  --color-gold: #C9A962;
+  --color-gold-light: #D4BA7A;
+  --color-gold-dark: #B8943D;
+  --color-champagne: #F7E7CE;
+  --color-bronze: #8B734B;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     INTELLIGENCE ACCENTS
+     Cool tones representing AI and data intelligence
+     ───────────────────────────────────────────────────────────────────────── */
+  --color-sapphire: #2E4A62;
+  --color-sapphire-light: #3D5F7A;
+  --color-sapphire-dark: #1F3344;
+  --color-azure: #4A7C9B;
+  --color-azure-light: #6B9DB8;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     SEMANTIC COLORS
+     Functional colors for UI feedback
+     ───────────────────────────────────────────────────────────────────────── */
+  --color-success: #4A6741;
+  --color-success-light: #5C7D52;
+  --color-warning: #C9A962;
+  --color-warning-light: #D4BA7A;
+  --color-error: #8B4049;
+  --color-error-light: #A65560;
+  --color-info: #4A7C9B;
+  --color-info-light: #6B9DB8;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     SURFACE TOKENS
+     Background colors for different elevation levels
+     ───────────────────────────────────────────────────────────────────────── */
+  --surface-primary: var(--color-ivory);
+  --surface-primary-rgb: 250, 249, 246; /* For glass effects with alpha */
+  --surface-secondary: var(--color-parchment);
+  --surface-tertiary: var(--color-sand);
+  --surface-elevated: #FFFFFF;
+  --surface-elevated-rgb: 255, 255, 255; /* For glass effects with alpha */
+  --surface-overlay: rgba(26, 26, 26, 0.5);
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     TEXT TOKENS
+     Typography colors for hierarchy and emphasis
+     ───────────────────────────────────────────────────────────────────────── */
+  --text-primary: var(--color-noir);
+  --text-secondary: var(--color-charcoal);
+  --text-tertiary: #6B6B6B;
+  --text-muted: #9B9B9B;
+  --text-inverse: var(--color-ivory);
+  --text-accent: var(--color-gold-dark);
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     BORDER TOKENS
+     Subtle borders maintaining the refined aesthetic
+     ───────────────────────────────────────────────────────────────────────── */
+  --border-primary: rgba(44, 44, 44, 0.1);
+  --border-secondary: rgba(44, 44, 44, 0.06);
+  --border-accent: var(--color-gold);
+  --border-focus: var(--color-sapphire);
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     SHADOW TOKENS
+     Elegant shadows for depth and elevation
+     ───────────────────────────────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.04);
+  --shadow-md: 0 4px 12px rgba(26, 26, 26, 0.06);
+  --shadow-lg: 0 8px 24px rgba(26, 26, 26, 0.08);
+  --shadow-xl: 0 16px 48px rgba(26, 26, 26, 0.1);
+  --shadow-glow: 0 0 24px rgba(201, 169, 98, 0.15);
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     TYPOGRAPHY TOKENS
+     Font family variables (loaded in layout.tsx)
+     ───────────────────────────────────────────────────────────────────────── */
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', 'Georgia', serif;
+  --font-body: var(--font-outfit), 'Outfit', 'Helvetica Neue', sans-serif;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     SPACING & SIZING
+     Consistent spacing scale
+     ───────────────────────────────────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     TRANSITIONS
+     Smooth, elegant motion
+     ───────────────────────────────────────────────────────────────────────── */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-theme: 300ms ease-in-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK MODE
+   Inverted palette maintaining luxury feel
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.dark {
+  /* Surface tokens - inverted */
+  --surface-primary: var(--color-noir);
+  --surface-primary-rgb: 26, 26, 26; /* For glass effects with alpha */
+  --surface-secondary: #222222;
+  --surface-tertiary: var(--color-charcoal);
+  --surface-elevated: #2A2A2A;
+  --surface-elevated-rgb: 42, 42, 42; /* For glass effects with alpha */
+  --surface-overlay: rgba(250, 249, 246, 0.1);
+
+  /* Text tokens - inverted */
+  --text-primary: var(--color-ivory);
+  --text-secondary: var(--color-parchment);
+  --text-tertiary: #A0A0A0;
+  --text-muted: #6B6B6B;
+  --text-inverse: var(--color-noir);
+  --text-accent: var(--color-gold-light);
+
+  /* Border tokens - adjusted for dark backgrounds */
+  --border-primary: rgba(250, 249, 246, 0.12);
+  --border-secondary: rgba(250, 249, 246, 0.06);
+
+  /* Shadow tokens - subtle on dark */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 32px rgba(201, 169, 98, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   Global element styling
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition:
+    background-color var(--transition-theme),
+    color var(--transition-theme);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   TYPOGRAPHY BASE
+   ───────────────────────────────────────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--text-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-gold);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SELECTION
+   Branded text selection
+   ───────────────────────────────────────────────────────────────────────── */
+
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-noir);
+}
+
+.dark ::selection {
+  background-color: var(--color-gold-dark);
+  color: var(--color-ivory);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SCROLLBAR
+   Elegant minimal scrollbar
+   ───────────────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   FOCUS STATES
+   Accessible focus indicators
+   ───────────────────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   APP SHELL
+   Root application structure
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height for mobile */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONSUMER LAYOUT
+   Editorial, luxury spacing for consumer experience
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.consumer-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--surface-primary);
+}
+
+.consumer-header {
+  /* Placeholder for future navigation */
+  /* Height and styles will be defined when header is built */
+}
+
+.consumer-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.consumer-content {
+  width: 100%;
+  max-width: 1200px; /* Editorial max-width */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+/* Luxury spacing adjustments for larger screens */
+@media (min-width: 640px) {
+  .consumer-content {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 3rem;
+    padding-bottom: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .consumer-content {
+    padding-left: 3rem;
+    padding-right: 3rem;
+    padding-top: 4rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.consumer-footer {
+  /* Placeholder for future footer */
+  /* Styles will be defined when footer is built */
+}
